@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Participant Management</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Event Management
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Dashboard</a>
+        <a href="/events-page">Events</a>
+        <a href="/participants-page">Participants</a>
+        <a href="/registrations-page">Registrations</a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>Participant Management</h1>
+
+    <div id="message"></div>
+
+
+    <section class="form-section">
+
+        <h2>Add Participant</h2>
+
+        <form id="participantForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="text"
+                id="phone"
+                placeholder="Phone"
+                required
+            >
+
+            <textarea
+                id="address"
+                placeholder="Address"
+            ></textarea>
+
+            <button type="submit">
+                Add Participant
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <section class="search-section">
+
+        <h2>Search Participants</h2>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchParticipant"
+                placeholder="Name"
+            >
+
+            <button onclick="searchByName()">
+                Search Name
+            </button>
+
+            <input
+                type="text"
+                id="searchEmail"
+                placeholder="Email"
+            >
+
+            <button onclick="searchByEmail()">
+                Search Email
+            </button>
+
+            <button onclick="loadParticipants()">
+                Show All
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section>
+
+        <h2>Participants</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="participantTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- EDIT MODAL -->
+
+<div id="editParticipantModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="closeParticipantModal()"
+        >
+            &times;
+        </span>
+
+        <h2>Edit Participant</h2>
+
+        <form id="editParticipantForm">
+
+            <input
+                type="hidden"
+                id="edit_participant_id"
+            >
+
+            <input
+                type="text"
+                id="edit_name"
+                placeholder="Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="edit_email"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="text"
+                id="edit_phone"
+                placeholder="Phone"
+                required
+            >
+
+            <textarea
+                id="edit_address"
+                placeholder="Address"
+            ></textarea>
+
+            <button type="submit">
+                Update Participant
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>
+        Event Management System © 2026
+    </p>
+
+</footer>
+
+
+<script src="/static/js/participants.js"></script>
+
+</body>
+
+</html>

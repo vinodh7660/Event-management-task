@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Event Management</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Event Management
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Dashboard</a>
+        <a href="/events-page">Events</a>
+        <a href="/participants-page">Participants</a>
+        <a href="/registrations-page">Registrations</a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>Event Management</h1>
+
+    <div id="message"></div>
+
+
+    <!-- ADD EVENT -->
+
+    <section class="form-section">
+
+        <h2>Add Event</h2>
+
+        <form id="eventForm">
+
+            <input
+                type="text"
+                id="event_name"
+                placeholder="Event Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="event_type"
+                placeholder="Event Type"
+                required
+            >
+
+            <input
+                type="date"
+                id="event_date"
+                required
+            >
+
+            <input
+                type="time"
+                id="event_time"
+                required
+            >
+
+            <input
+                type="text"
+                id="location"
+                placeholder="Location"
+                required
+            >
+
+            <input
+                type="number"
+                id="capacity"
+                placeholder="Capacity"
+                min="1"
+                required
+            >
+
+            <textarea
+                id="description"
+                placeholder="Description"
+            ></textarea>
+
+            <button type="submit">
+                Add Event
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <section class="search-section">
+
+        <h2>Search Events</h2>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchName"
+                placeholder="Search by event name"
+            >
+
+            <button onclick="searchEvents()">
+                Search
+            </button>
+
+            <button onclick="loadEvents()">
+                Show All
+            </button>
+
+            <button onclick="loadUpcoming()">
+                Upcoming
+            </button>
+
+            <button onclick="loadAvailable()">
+                Available
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENT TABLE -->
+
+    <section>
+
+        <h2>Events</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Location</th>
+                        <th>Capacity</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="eventTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- EDIT MODAL -->
+
+<div id="editModal" class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="closeModal()"
+        >
+            &times;
+        </span>
+
+        <h2>Edit Event</h2>
+
+        <form id="editEventForm">
+
+            <input
+                type="hidden"
+                id="edit_event_id"
+            >
+
+            <input
+                type="text"
+                id="edit_event_name"
+                placeholder="Event Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="edit_event_type"
+                placeholder="Event Type"
+                required
+            >
+
+            <input
+                type="date"
+                id="edit_event_date"
+                required
+            >
+
+            <input
+                type="time"
+                id="edit_event_time"
+                required
+            >
+
+            <input
+                type="text"
+                id="edit_location"
+                placeholder="Location"
+                required
+            >
+
+            <input
+                type="number"
+                id="edit_capacity"
+                min="1"
+                required
+            >
+
+            <textarea
+                id="edit_description"
+                placeholder="Description"
+            ></textarea>
+
+            <button type="submit">
+                Update Event
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>
+        Event Management System © 2026
+    </p>
+
+</footer>
+
+
+<script src="/static/js/events.js"></script>
+
+</body>
+
+</html>

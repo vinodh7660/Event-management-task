@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Management</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Event Management
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Dashboard</a>
+        <a href="/events-page">Events</a>
+        <a href="/participants-page">Participants</a>
+        <a href="/registrations-page">Registrations</a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>Registration Management</h1>
+
+    <div id="message"></div>
+
+
+    <!-- REGISTRATION FORM -->
+
+    <section class="form-section">
+
+        <h2>Register Participant</h2>
+
+        <form id="registrationForm">
+
+            <label>Select Event</label>
+
+            <select
+                id="event_id"
+                required
+            >
+
+                <option value="">
+                    Select Event
+                </option>
+
+            </select>
+
+
+            <label>Select Participant</label>
+
+            <select
+                id="participant_id"
+                required
+            >
+
+                <option value="">
+                    Select Participant
+                </option>
+
+            </select>
+
+
+            <label>Registration Date</label>
+
+            <input
+                type="date"
+                id="registration_date"
+                required
+            >
+
+
+            <label>Status</label>
+
+            <select id="status">
+
+                <option value="Registered">
+                    Registered
+                </option>
+
+                <option value="Cancelled">
+                    Cancelled
+                </option>
+
+            </select>
+
+
+            <button type="submit">
+                Register Participant
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <section class="search-section">
+
+        <h2>Search Registrations</h2>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchParticipantName"
+                placeholder="Participant Name"
+            >
+
+            <button onclick="searchByParticipant()">
+                Search Participant
+            </button>
+
+
+            <input
+                type="text"
+                id="searchEventName"
+                placeholder="Event Name"
+            >
+
+            <button onclick="searchByEvent()">
+                Search Event
+            </button>
+
+
+            <button onclick="loadRegistrations()">
+                Show All
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRATION TABLE -->
+
+    <section>
+
+        <h2>Registrations</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Event</th>
+                        <th>Participant</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="registrationTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- EDIT MODAL -->
+
+<div id="registrationModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="closeRegistrationModal()"
+        >
+            &times;
+        </span>
+
+
+        <h2>Update Registration</h2>
+
+
+        <form id="editRegistrationForm">
+
+            <input
+                type="hidden"
+                id="edit_registration_id"
+            >
+
+
+            <label>Event</label>
+
+            <select
+                id="edit_event_id"
+                required
+            ></select>
+
+
+            <label>Participant</label>
+
+            <select
+                id="edit_participant_id"
+                required
+            ></select>
+
+
+            <label>Date</label>
+
+            <input
+                type="date"
+                id="edit_registration_date"
+                required
+            >
+
+
+            <label>Status</label>
+
+            <select id="edit_status">
+
+                <option value="Registered">
+                    Registered
+                </option>
+
+                <option value="Cancelled">
+                    Cancelled
+                </option>
+
+            </select>
+
+
+            <button type="submit">
+                Update Registration
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>
+        Event Management System © 2026
+    </p>
+
+</footer>
+
+
+<script src="/static/js/registrations.js"></script>
+
+</body>
+
+</html>
